@@ -6,6 +6,7 @@ import (
 	"strconv"
 	"strings"
 
+	"github.com/go-chi/chi/v5"
 	"github.com/resal/go-htmx-todo/internal/repository"
 	"github.com/resal/go-htmx-todo/templates"
 )
@@ -59,7 +60,8 @@ func (h *TodoHandler) Create(w http.ResponseWriter, r *http.Request) {
 
 // Toggle toggles the completed status of a todo
 func (h *TodoHandler) Toggle(w http.ResponseWriter, r *http.Request) {
-	id, err := extractID(r.URL.Path, "/todos/", "/toggle")
+	idStr := chi.URLParam(r, "id")
+	id, err := strconv.Atoi(idStr)
 	if err != nil {
 		http.Error(w, "Invalid todo ID", http.StatusBadRequest)
 		return
@@ -85,7 +87,8 @@ func (h *TodoHandler) Toggle(w http.ResponseWriter, r *http.Request) {
 
 // Delete deletes a todo
 func (h *TodoHandler) Delete(w http.ResponseWriter, r *http.Request) {
-	id, err := extractID(r.URL.Path, "/todos/", "")
+	idStr := chi.URLParam(r, "id")
+	id, err := strconv.Atoi(idStr)
 	if err != nil {
 		http.Error(w, "Invalid todo ID", http.StatusBadRequest)
 		return
@@ -99,16 +102,4 @@ func (h *TodoHandler) Delete(w http.ResponseWriter, r *http.Request) {
 
 	// Return empty response - HTMX will swap with nothing (remove the element)
 	w.WriteHeader(http.StatusOK)
-}
-
-// extractID extracts the ID from a URL path
-func extractID(path, prefix, suffix string) (int, error) {
-	// Remove prefix
-	path = strings.TrimPrefix(path, prefix)
-	// Remove suffix if present
-	if suffix != "" {
-		path = strings.TrimSuffix(path, suffix)
-	}
-	// Parse the ID
-	return strconv.Atoi(path)
 }
