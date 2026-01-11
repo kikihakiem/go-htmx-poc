@@ -25,13 +25,15 @@ templ TodoItem(todo models.Todo) {
 			{ todo.Title }
 		</span>
 		<!-- Delete Button -->
-		<button
-			hx-delete={ fmt.Sprintf("/todos/%d", todo.ID) }
-			hx-target={ fmt.Sprintf("#todo-%d", todo.ID) }
-			hx-swap="outerHTML swap:1s"
-			class="px-3 py-1 text-sm text-red-600 hover:bg-red-50 rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-red-500"
-		>
-			Delete
-		</button>
+	<button
+		hx-delete={ fmt.Sprintf("/todos/%d", todo.ID) }
+		hx-target={ fmt.Sprintf("#todo-%d", todo.ID) }
+		hx-swap="outerHTML swap:1s"
+		hx-trigger="confirmed"
+		onClick="Swal.fire({title: 'Delete Todo?', text: 'This action cannot be undone!', icon: 'warning', showCancelButton: true, confirmButtonColor: '#ef4444', cancelButtonColor: '#6b7280', confirmButtonText: 'Yes, delete it!', cancelButtonText: 'Cancel'}).then((result) => { if(result.isConfirmed){ htmx.trigger(this, 'confirmed'); } })"
+		class="px-3 py-1 text-sm text-red-600 hover:bg-red-50 rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-red-500"
+	>
+		Delete
+	</button>
 	</div>
 }
