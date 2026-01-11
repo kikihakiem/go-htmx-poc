@@ -1,0 +1,34 @@
+package templates
+
+import "github.com/resal/go-htmx-todo/internal/models"
+
+templ Index(todos []models.Todo) {
+	@Layout("Todo App - Go + HTMX") {
+		<div class="min-h-screen py-8">
+			<div class="max-w-2xl mx-auto px-4">
+				<!-- Header -->
+				<div class="text-center mb-8">
+					<h1 class="text-4xl font-bold text-gray-900 mb-2">Todo App</h1>
+					<p class="text-gray-600">Built with Go + Templ + HTMX + Tailwind CSS</p>
+				</div>
+				<!-- Todo Form -->
+				<div class="bg-white rounded-lg shadow-md p-6 mb-6">
+					@TodoForm()
+				</div>
+				<!-- Todo List -->
+				<div class="bg-white rounded-lg shadow-md p-6">
+					<h2 class="text-xl font-semibold text-gray-800 mb-4">Your Todos</h2>
+					<div id="todo-list" class="space-y-2">
+						if len(todos) == 0 {
+							<p class="text-gray-500 text-center py-8">No todos yet. Add one above!</p>
+						} else {
+							for _, todo := range todos {
+								@TodoItem(todo)
+							}
+						}
+					</div>
+				</div>
+			</div>
+		</div>
+	}
+}
